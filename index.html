@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>수익 관리</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>수익 관리</h1>
+        </header>
+
+        <section class="date-navigation">
+            <button id="prev-month-btn">&lt; 이전 달</button>
+            <h2 id="current-month-display"></h2>
+            <button id="next-month-btn">다음 달 &gt;</button>
+        </section>
+
+        <section class="summary-section">
+            <div class="summary-box daily-box">
+                <h3>일일 수익</h3>
+                <input type="date" id="daily-date-picker">
+                <p id="daily-profit">0 원</p>
+            </div>
+            <div class="summary-box weekly-box">
+                <h3>주차별 수익</h3>
+                <div id="weekly-summary">
+                    </div>
+            </div>
+            <div class="summary-box monthly-box">
+                <h3>월간 총수익</h3>
+                <p id="monthly-profit">0 원</p>
+            </div>
+        </section>
+
+        <section class="input-form">
+            <h3>🛒 신규 매입 등록</h3>
+            <div class="form-grid">
+                <input type="text" id="team" placeholder="팀">
+                <input type="number" id="purchase-price" placeholder="구매 가격">
+                <input type="number" id="additional-cost" placeholder="추가 비용">
+                <input type="text" id="memo" placeholder="메모">
+            </div>
+            <button id="add-btn">매입 등록</button>
+        </section>
+
+        <main>
+            <h3>보유 및 판매 내역</h3>
+            <table class="transaction-table">
+                <thead>
+                    <tr>
+                        <th>판매일</th>
+                        <th>팀</th>
+                        <th>총 매입원가</th>
+                        <th>판매가 / 손익분기점</th>
+                        <th>수익/상태</th>
+                        <th>관리</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-list"></tbody>
+            </table>
+        </main>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
